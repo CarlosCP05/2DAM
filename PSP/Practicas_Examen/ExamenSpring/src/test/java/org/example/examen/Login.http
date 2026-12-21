@@ -1,0 +1,27 @@
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+> {%
+    client.log(response.headers)
+    client.global.set("adminSession", response.headers.valuesOf("Set-Cookie")[0]);
+%}
+
+
+
+###
+
+POST http://localhost:8080/register
+Content-Type: application/json
+
+{
+  "username": "juan",
+  "password": "juan123",
+
+  "email": "test@test.com" ,
+  "nombre": "juan"
+}
